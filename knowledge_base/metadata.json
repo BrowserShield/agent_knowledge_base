@@ -1,0 +1,64 @@
+{
+ "source": {
+  "report": "Project Report Final.pdf",
+  "report_repo": "documentation",
+  "title": "BrowserShield: A Distributed Browser Fingerprinting and Fraud Detection Framework",
+  "phase": "CSD415 Project Phase I (design report), October 2026",
+  "institution": "Model Engineering College, Thrikkakara, Kochi 682021, APJ Abdul Kalam Technological University",
+  "authors": [
+   "MDL23CS015 Adithyan A S",
+   "MDL23CS025 Akshay B",
+   "MDL23CS071 Evaan Antony Philip",
+   "MDL23CS081 Hari Govind N"
+  ],
+  "guide": "Kiran Mary Matthew, Assistant Professor",
+  "coordinator": "Dr. Sindhu L",
+  "generated_from": "knowledge_graph/nodes.json"
+ },
+ "totals": {
+  "docs": 10,
+  "nodes": 171,
+  "edges": 157
+ },
+ "kinds": {
+  "actor": 5,
+  "assumption": 3,
+  "be_area": 9,
+  "constraint": 3,
+  "db_store": 8,
+  "decision": 3,
+  "deployment": 3,
+  "dfd": 3,
+  "failure": 6,
+  "fe_area": 2,
+  "flow": 3,
+  "gap": 6,
+  "indicator": 4,
+  "interface": 7,
+  "limitation": 7,
+  "literature": 12,
+  "module": 12,
+  "objective": 6,
+  "requirement": 16,
+  "response": 6,
+  "rule": 5,
+  "spec_seed": 2,
+  "stage": 7,
+  "structure": 11,
+  "task": 6,
+  "tbd": 12,
+  "threat": 4
+ },
+ "edge_kinds": {
+  "addresses": 16,
+  "contains": 31,
+  "delivered_via": 6,
+  "depends_on": 12,
+  "feeds_into": 18,
+  "implements": 26,
+  "maps_to": 13,
+  "motivates": 14,
+  "stored_in": 9,
+  "tbd_fixed_during": 12
+ }
+}

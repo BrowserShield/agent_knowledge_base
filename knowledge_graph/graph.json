@@ -1,0 +1,2220 @@
+{
+ "source": {
+  "report": "Project Report Final.pdf",
+  "report_repo": "documentation",
+  "title": "BrowserShield: A Distributed Browser Fingerprinting and Fraud Detection Framework",
+  "phase": "CSD415 Project Phase I (design report), October 2026",
+  "institution": "Model Engineering College, Thrikkakara, Kochi 682021, APJ Abdul Kalam Technological University",
+  "authors": [
+   "MDL23CS015 Adithyan A S",
+   "MDL23CS025 Akshay B",
+   "MDL23CS071 Evaan Antony Philip",
+   "MDL23CS081 Hari Govind N"
+  ],
+  "guide": "Kiran Mary Matthew, Assistant Professor",
+  "coordinator": "Dr. Sindhu L",
+  "generated_from": "knowledge_graph/nodes.json"
+ },
+ "counts": {
+  "nodes": 171,
+  "edges": 157,
+  "kinds": {
+   "actor": 5,
+   "assumption": 3,
+   "be_area": 9,
+   "constraint": 3,
+   "db_store": 8,
+   "decision": 3,
+   "deployment": 3,
+   "dfd": 3,
+   "failure": 6,
+   "fe_area": 2,
+   "flow": 3,
+   "gap": 6,
+   "indicator": 4,
+   "interface": 7,
+   "limitation": 7,
+   "literature": 12,
+   "module": 12,
+   "objective": 6,
+   "requirement": 16,
+   "response": 6,
+   "rule": 5,
+   "spec_seed": 2,
+   "stage": 7,
+   "structure": 11,
+   "task": 6,
+   "tbd": 12,
+   "threat": 4
+  },
+  "edge_kinds": {
+   "addresses": 16,
+   "contains": 31,
+   "delivered_via": 6,
+   "depends_on": 12,
+   "feeds_into": 18,
+   "implements": 26,
+   "maps_to": 13,
+   "motivates": 14,
+   "stored_in": 9,
+   "tbd_fixed_during": 12
+  }
+ },
+ "nodes": [
+  {
+   "id": "threat:account-takeover",
+   "kind": "threat",
+   "title": "Account takeover",
+   "doc": "01-why-problem-and-threats.md",
+   "ref": "§1.1",
+   "summary": "Attackers operate legitimately-authenticated sessions from compromised devices."
+  },
+  {
+   "id": "threat:credential-stuffing",
+   "kind": "threat",
+   "title": "Credential stuffing",
+   "doc": "01-why-problem-and-threats.md",
+   "ref": "§1.1",
+   "summary": "Leaked credential pairs replayed at scale, indistinguishable by passwords alone."
+  },
+  {
+   "id": "threat:bots",
+   "kind": "threat",
+   "title": "Automated / headless bots",
+   "doc": "01-why-problem-and-threats.md",
+   "ref": "§1.1",
+   "summary": "Scripted clients mimic legitimate browsers to abuse accounts and transactions."
+  },
+  {
+   "id": "threat:spoofed-fraud",
+   "kind": "threat",
+   "title": "Browser spoofing & fraudulent transactions from compromised devices",
+   "doc": "01-why-problem-and-threats.md",
+   "ref": "§1.1, §1.3",
+   "summary": "Spoofed/compromised device identity enables fraud that secret-based auth cannot see."
+  },
+  {
+   "id": "obj:recognise-device",
+   "kind": "objective",
+   "title": "Recognise returning device without cookies/credentials despite minor browser changes",
+   "doc": "01-why-problem-and-threats.md",
+   "ref": "§1.5",
+   "summary": "Drift-tolerant device recognition is objective 1."
+  },
+  {
+   "id": "obj:detect-realtime",
+   "kind": "objective",
+   "title": "Detect compromised/spoofed/bot activity in real time",
+   "doc": "01-why-problem-and-threats.md",
+   "ref": "§1.5",
+   "summary": "Objective 2: real-time feedback to the request path."
+  },
+  {
+   "id": "obj:explainable",
+   "kind": "objective",
+   "title": "Every alert explainable to rule version, signal and threshold",
+   "doc": "01-why-problem-and-threats.md",
+   "ref": "§1.5",
+   "summary": "Objective 3: explainability by construction."
+  },
+  {
+   "id": "obj:fast-reply",
+   "kind": "objective",
+   "title": "Fast collection reply; storage/analysis asynchronous",
+   "doc": "01-why-problem-and-threats.md",
+   "ref": "§1.5",
+   "summary": "Objective 4: reply never waits for DB/rules/AI."
+  },
+  {
+   "id": "obj:horizontal-scale",
+   "kind": "objective",
+   "title": "Horizontal scaling of http and worker replicas over shared PostgreSQL+Redis",
+   "doc": "01-why-problem-and-threats.md",
+   "ref": "§1.5",
+   "summary": "Objective 5: stateless replicas, shared stores."
+  },
+  {
+   "id": "obj:ai-assist",
+   "kind": "objective",
+   "title": "AI explanations and natural-language queries for analysts",
+   "doc": "01-why-problem-and-threats.md",
+   "ref": "§1.5",
+   "summary": "Objective 6: AI assists investigation, never decides."
+  },
+  {
+   "id": "lit:1",
+   "kind": "literature",
+   "title": "[1] Pathirage & Manathunga — ML web bot detection (FingerprintJS + RandomForest)",
+   "doc": "02-why-literature-and-gaps.md",
+   "ref": "Table 2.2",
+   "summary": "Bot classifier needs labels; sensitive to browser updates."
+  },
+  {
+   "id": "lit:2",
+   "kind": "literature",
+   "title": "[2] Aliberti et al. — web user profiling (fingerprint + browsing, fuzzy)",
+   "doc": "02-why-literature-and-gaps.md",
+   "ref": "Table 2.2",
+   "summary": "Needs browsing history; privacy cost."
+  },
+  {
+   "id": "lit:3",
+   "kind": "literature",
+   "title": "[3] Gujar — device fingerprinting for passwordless auth",
+   "doc": "02-why-literature-and-gaps.md",
+   "ref": "Table 2.2",
+   "summary": "Device matching for passwordless login; drift/privacy open."
+  },
+  {
+   "id": "lit:4",
+   "kind": "literature",
+   "title": "[4] Guri & Fibert — WASM/JS timing fingerprinting",
+   "doc": "02-why-literature-and-gaps.md",
+   "ref": "Table 2.2",
+   "summary": "Distinguishes Chromium vs not only."
+  },
+  {
+   "id": "lit:5",
+   "kind": "literature",
+   "title": "[5] Jones — client-side session-hijacking detection (fingerprint + cookie entropy)",
+   "doc": "02-why-literature-and-gaps.md",
+   "ref": "Table 2.2",
+   "summary": "Client-only session baseline; false alarms on network change."
+  },
+  {
+   "id": "lit:6",
+   "kind": "literature",
+   "title": "[6] Ding et al. — TPGAN Tor traffic fingerprinting (TLS 1.3 lengths)",
+   "doc": "02-why-literature-and-gaps.md",
+   "ref": "Table 2.2",
+   "summary": "Encrypted-traffic vectors; small dataset."
+  },
+  {
+   "id": "lit:7",
+   "kind": "literature",
+   "title": "[7] Husodo et al. — online anonymity (incognito/proxy/VPN/Tor)",
+   "doc": "02-why-literature-and-gaps.md",
+   "ref": "Table 2.2",
+   "summary": "Privacy-tool effects studied on 30 laptops; privacy-only."
+  },
+  {
+   "id": "lit:8",
+   "kind": "literature",
+   "title": "[8] Karaçavuşoğlu et al. — entropy-based linking",
+   "doc": "02-why-literature-and-gaps.md",
+   "ref": "Table 2.2",
+   "summary": "Entropy-weighted similarity; linking only, no fraud scoring."
+  },
+  {
+   "id": "lit:9",
+   "kind": "literature",
+   "title": "[9] Şamlıoğlu — ThresholdFP",
+   "doc": "02-why-literature-and-gaps.md",
+   "ref": "Table 2.2",
+   "summary": "Difference score + threshold for linking; linking only."
+  },
+  {
+   "id": "lit:10",
+   "kind": "literature",
+   "title": "[10] Yang et al. — behavioural fingerprinting + CNN",
+   "doc": "02-why-literature-and-gaps.md",
+   "ref": "Table 2.2",
+   "summary": "Accuracy drops to 63.9% at 10k users; no device signals."
+  },
+  {
+   "id": "lit:11",
+   "kind": "literature",
+   "title": "[11] Vanusha et al. — scalper-bot transactional detection (LightGBM)",
+   "doc": "02-why-literature-and-gaps.md",
+   "ref": "Table 2.2",
+   "summary": "9 behavioural features; simulated-only, domain-specific."
+  },
+  {
+   "id": "lit:12",
+   "kind": "literature",
+   "title": "[12] Dave et al. — transaction-history fraud detection (rules + supervised)",
+   "doc": "02-why-literature-and-gaps.md",
+   "ref": "Table 2.2",
+   "summary": "No benchmarks; fingerprinting minor."
+  },
+  {
+   "id": "lim:linking-wo-scoring",
+   "kind": "limitation",
+   "title": "Linking without fraud detection",
+   "doc": "02-why-literature-and-gaps.md",
+   "ref": "§2.4",
+   "summary": "Similarity work stops at linking; no risk decision follows."
+  },
+  {
+   "id": "lim:labels-history",
+   "kind": "limitation",
+   "title": "Dependence on labels, history and domain features",
+   "doc": "02-why-literature-and-gaps.md",
+   "ref": "§2.4",
+   "summary": "ML/history-based approaches need data BrowserShield refuses to collect."
+  },
+  {
+   "id": "lim:accuracy-wo-explainability",
+   "kind": "limitation",
+   "title": "Accuracy without explainability",
+   "doc": "02-why-literature-and-gaps.md",
+   "ref": "§2.4",
+   "summary": "Scores that cannot be traced to rule version/signal/threshold."
+  },
+  {
+   "id": "lim:fp-apart-scoring",
+   "kind": "limitation",
+   "title": "Fingerprinting developed apart from fraud scoring",
+   "doc": "02-why-literature-and-gaps.md",
+   "ref": "§2.4",
+   "summary": "Identity and risk computed in separate worlds."
+  },
+  {
+   "id": "lim:session-device-split",
+   "kind": "limitation",
+   "title": "Session and device monitoring not combined",
+   "doc": "02-why-literature-and-gaps.md",
+   "ref": "§2.4",
+   "summary": "Session anomalies judged without fingerprint continuity."
+  },
+  {
+   "id": "lim:no-distributed",
+   "kind": "limitation",
+   "title": "No distributed processing",
+   "doc": "02-why-literature-and-gaps.md",
+   "ref": "§2.4",
+   "summary": "Single-process designs cannot scale the request path."
+  },
+  {
+   "id": "lim:small-evals",
+   "kind": "limitation",
+   "title": "Small or simulated evaluations",
+   "doc": "02-why-literature-and-gaps.md",
+   "ref": "§2.4",
+   "summary": "Evidence base too thin for production claims."
+  },
+  {
+   "id": "gap:i-deterministic-compute",
+   "kind": "gap",
+   "title": "Gap (i): deterministic server-side fingerprint computation",
+   "doc": "02-why-literature-and-gaps.md",
+   "ref": "§2.6",
+   "summary": "No surveyed work computes fingerprints deterministically on the server."
+  },
+  {
+   "id": "gap:ii-drift-similarity",
+   "kind": "gap",
+   "title": "Gap (ii): drift-tolerant similarity",
+   "doc": "02-why-literature-and-gaps.md",
+   "ref": "§2.6",
+   "summary": "Minor browser changes must not break recognition."
+  },
+  {
+   "id": "gap:iii-explainable-rules",
+   "kind": "gap",
+   "title": "Gap (iii): explainable versioned rule-based scoring",
+   "doc": "02-why-literature-and-gaps.md",
+   "ref": "§2.6",
+   "summary": "Named indicators + immutable rule versions."
+  },
+  {
+   "id": "gap:iv-session-device",
+   "kind": "gap",
+   "title": "Gap (iv): combined session + device monitoring",
+   "doc": "02-why-literature-and-gaps.md",
+   "ref": "§2.6",
+   "summary": "Baseline anomalies correlated with fingerprint continuity."
+  },
+  {
+   "id": "gap:v-ai-investigation",
+   "kind": "gap",
+   "title": "Gap (v): AI-assisted investigation",
+   "doc": "02-why-literature-and-gaps.md",
+   "ref": "§2.6",
+   "summary": "AI explains and summarises; never decides."
+  },
+  {
+   "id": "gap:vi-scalable-async",
+   "kind": "gap",
+   "title": "Gap (vi): scalable asynchronous processing",
+   "doc": "02-why-literature-and-gaps.md",
+   "ref": "§2.6",
+   "summary": "Redis/asynq workers, idempotent retries, horizontal replicas."
+  },
+  {
+   "id": "resp:explainability",
+   "kind": "response",
+   "title": "Response: weighted named indicators + decision records ruleID/version/reason/evidence; AI explains, never decides",
+   "doc": "02-why-literature-and-gaps.md",
+   "ref": "Table 2.3",
+   "summary": "Explainability by construction."
+  },
+  {
+   "id": "resp:one-pipeline",
+   "kind": "response",
+   "title": "Response: fingerprinting + scoring in one pipeline (digests/entropy/similarity → risk + rules)",
+   "doc": "02-why-literature-and-gaps.md",
+   "ref": "Table 2.3",
+   "summary": "One pipeline, two consumers of similarity."
+  },
+  {
+   "id": "resp:session-monitor",
+   "kind": "response",
+   "title": "Response: session baseline correlated with fingerprint continuity",
+   "doc": "02-why-literature-and-gaps.md",
+   "ref": "Table 2.3",
+   "summary": "Wi-Fi→mobile is not hijacking if fingerprint continuous."
+  },
+  {
+   "id": "resp:distributed-async",
+   "kind": "response",
+   "title": "Response: Redis/asynq, idempotent retries/backoff, horizontal http+worker over shared PG+Redis",
+   "doc": "02-why-literature-and-gaps.md",
+   "ref": "Table 2.3",
+   "summary": "Distribution without blocking the reply."
+  },
+  {
+   "id": "resp:no-history-labels",
+   "kind": "response",
+   "title": "Response: device signals only, deterministic rules, no history/labels",
+   "doc": "02-why-literature-and-gaps.md",
+   "ref": "Table 2.3",
+   "summary": "Privacy-preserving by refusal to collect behaviour."
+  },
+  {
+   "id": "resp:drift-similarity",
+   "kind": "response",
+   "title": "Response: similarity 0–1 consumed by the low-similarity rule",
+   "doc": "02-why-literature-and-gaps.md",
+   "ref": "Table 2.3",
+   "summary": "Drift tolerance becomes a rule input, not a risk input."
+  },
+  {
+   "id": "req:FR1",
+   "kind": "requirement",
+   "title": "FR1 — Collect device signals (FR1.1 list, FR1.2 client never computes, FR1.3 non-invasive device-level only)",
+   "doc": "03-what-requirements.md",
+   "ref": "§3.5, Table 3.4",
+   "summary": "Signal collection contract."
+  },
+  {
+   "id": "req:FR2",
+   "kind": "requirement",
+   "title": "FR2 — Authenticate, rate-limit, integrity/size-check (FR2.1–FR2.4, reject before compute)",
+   "doc": "03-what-requirements.md",
+   "ref": "§3.5, Table 3.4",
+   "summary": "Boundary checks precede all compute."
+  },
+  {
+   "id": "req:FR3",
+   "kind": "requirement",
+   "title": "FR3 — Canonical digest, entropy, explainable risk (FR3.1–FR3.5 determinism)",
+   "doc": "03-what-requirements.md",
+   "ref": "§3.5, Table 3.4",
+   "summary": "Deterministic compute core."
+  },
+  {
+   "id": "req:FR4",
+   "kind": "requirement",
+   "title": "FR4 — Persist one record per packageID; similarity 0–1 + changed attributes + matched device ID (FR4.1–FR4.2)",
+   "doc": "03-what-requirements.md",
+   "ref": "§3.5, Table 3.4",
+   "summary": "Idempotent persist + similarity match."
+  },
+  {
+   "id": "req:FR5",
+   "kind": "requirement",
+   "title": "FR5 — Five versioned immutable rules (dry-run) + session monitoring (FR5.1–FR5.4)",
+   "doc": "03-what-requirements.md",
+   "ref": "§3.5, Table 3.4",
+   "summary": "Rules + session baseline/continuity."
+  },
+  {
+   "id": "req:FR6",
+   "kind": "requirement",
+   "title": "FR6 — Record Allow/Challenge/Block with rule version+evidence; deliver reply/API/WS/dashboard (FR6.1–FR6.3)",
+   "doc": "03-what-requirements.md",
+   "ref": "§3.5, Table 3.4",
+   "summary": "Decision record + 4-way delivery."
+  },
+  {
+   "id": "req:FR7",
+   "kind": "requirement",
+   "title": "FR7 — AI explanations, mitigation advice, NL queries; AI never decides (FR7.1–FR7.3)",
+   "doc": "03-what-requirements.md",
+   "ref": "§3.5, Table 3.4",
+   "summary": "Bounded AI authority."
+  },
+  {
+   "id": "req:FR8",
+   "kind": "requirement",
+   "title": "FR8 — Role-based dashboard, analyst override/expire, audit log (FR8.1–FR8.3)",
+   "doc": "03-what-requirements.md",
+   "ref": "§3.5, Table 3.4",
+   "summary": "Analyst/admin surface + auditability."
+  },
+  {
+   "id": "req:NFR1",
+   "kind": "requirement",
+   "title": "NFR1 — Collection reply never waits for DB/rules/AI",
+   "doc": "03-what-requirements.md",
+   "ref": "Table 3.5",
+   "summary": "Performance invariant of the request path."
+  },
+  {
+   "id": "req:NFR2",
+   "kind": "requirement",
+   "title": "NFR2 — Horizontal http/worker scaling over shared PostgreSQL+Redis",
+   "doc": "03-what-requirements.md",
+   "ref": "Table 3.5",
+   "summary": "Replica scaling model."
+  },
+  {
+   "id": "req:NFR3",
+   "kind": "requirement",
+   "title": "NFR3 — Idempotent retries; ingestion+rules continue if AI/dashboard down",
+   "doc": "03-what-requirements.md",
+   "ref": "Table 3.5",
+   "summary": "Reliability under partial failure."
+  },
+  {
+   "id": "req:NFR4",
+   "kind": "requirement",
+   "title": "NFR4 — Determinism: same input + engine version ⇒ identical output",
+   "doc": "03-what-requirements.md",
+   "ref": "Table 3.5",
+   "summary": "Replica-safe computation."
+  },
+  {
+   "id": "req:NFR5",
+   "kind": "requirement",
+   "title": "NFR5 — Explainability: trace to rule version, signal, threshold",
+   "doc": "03-what-requirements.md",
+   "ref": "Table 3.5",
+   "summary": "Every alert auditable."
+  },
+  {
+   "id": "req:NFR6",
+   "kind": "requirement",
+   "title": "NFR6 — Security: HTTPS, auth, rate-limit, integrity, 1 MiB cap",
+   "doc": "03-what-requirements.md",
+   "ref": "Table 3.5",
+   "summary": "Transport + boundary security."
+  },
+  {
+   "id": "req:NFR7",
+   "kind": "requirement",
+   "title": "NFR7 — Privacy: device-level signals only, no extensions/native software",
+   "doc": "03-what-requirements.md",
+   "ref": "Table 3.5",
+   "summary": "Privacy by data minimisation."
+  },
+  {
+   "id": "req:NFR8",
+   "kind": "requirement",
+   "title": "NFR8 — Portability: Linux/Docker server, any modern browser client",
+   "doc": "03-what-requirements.md",
+   "ref": "Table 3.5",
+   "summary": "Deployment portability."
+  },
+  {
+   "id": "constraint:go-single-binary",
+   "kind": "constraint",
+   "title": "Constraint: one Go binary, http + worker roles (§3.2.5)",
+   "doc": "03-what-requirements.md",
+   "ref": "§3.2.5",
+   "summary": "Single deployable; role selected at runtime."
+  },
+  {
+   "id": "constraint:immutable-rules",
+   "kind": "constraint",
+   "title": "Constraint: rule versions immutable; AI never makes/alters decisions (§3.2.5)",
+   "doc": "03-what-requirements.md",
+   "ref": "§3.2.5",
+   "summary": "Two hard constraints with no exceptions."
+  },
+  {
+   "id": "constraint:decide-not-enforce",
+   "kind": "constraint",
+   "title": "Constraint: platform decides, application enforces (§1.2, §4.1.3)",
+   "doc": "01-why-problem-and-threats.md",
+   "ref": "§1.2, §4.1.3",
+   "summary": "Enforcement is out of scope by design."
+  },
+  {
+   "id": "assumption:protected-app",
+   "kind": "assumption",
+   "title": "Assumption: protected app integrates client module, reads decision API, enforces (§3.2.6)",
+   "doc": "03-what-requirements.md",
+   "ref": "§3.2.6",
+   "summary": "Integration duty sits with the app."
+  },
+  {
+   "id": "assumption:stores-llm",
+   "kind": "assumption",
+   "title": "Assumption: PostgreSQL/Redis/(LLM for explanations) reachable; temporary unavailability tolerated (§3.2.6, §4.5)",
+   "doc": "03-what-requirements.md",
+   "ref": "§3.2.6",
+   "summary": "Degraded modes defined in Table 4.10."
+  },
+  {
+   "id": "assumption:engine-version",
+   "kind": "assumption",
+   "title": "Assumption: engine version recorded on every result ⇒ reproducible (§3.2.6)",
+   "doc": "03-what-requirements.md",
+   "ref": "§3.2.6",
+   "summary": "Version is part of the record, always."
+  },
+  {
+   "id": "mod:client-js",
+   "kind": "module",
+   "title": "Client JS module — collects & packages signals, never computes (§4.2.1)",
+   "doc": "04-what-system-modules.md",
+   "ref": "§4.2.1",
+   "summary": "Browser-side collector; holds WS for session.blocked."
+  },
+  {
+   "id": "mod:collection-endpoint",
+   "kind": "module",
+   "title": "Collection endpoint — POST /v1/fingerprints, boundary checks, in-process compute, immediate reply (§4.2.2)",
+   "doc": "04-what-system-modules.md",
+   "ref": "§4.2.2",
+   "summary": "Http role; rejects 401/429/413/400/415 pre-compute."
+  },
+  {
+   "id": "mod:compute-engine",
+   "kind": "module",
+   "title": "Deterministic compute engine — validate/normalise/digest/entropy/risk (§4.2.3)",
+   "doc": "04-what-system-modules.md",
+   "ref": "§4.2.3",
+   "summary": "Pure library; canonical + core digest; risk R=Σwᵢsᵢ."
+  },
+  {
+   "id": "mod:similarity",
+   "kind": "module",
+   "title": "Similarity engine (worker) — score 0–1, changed attributes, matched device (§4.2.4)",
+   "doc": "04-what-system-modules.md",
+   "ref": "§4.2.4",
+   "summary": "Drift-tolerant matching; feeds rules, not risk."
+  },
+  {
+   "id": "mod:rules",
+   "kind": "module",
+   "title": "Versioned immutable rule engine + dry-run (§4.2.5)",
+   "doc": "04-what-system-modules.md",
+   "ref": "§4.2.5, Table 4.2",
+   "summary": "Five rules; evaluations record evidence."
+  },
+  {
+   "id": "mod:session-monitor",
+   "kind": "module",
+   "title": "Session monitor — baseline IP/UA/location + fingerprint continuity (§4.2.6)",
+   "doc": "04-what-system-modules.md",
+   "ref": "§4.2.6",
+   "summary": "Network change ≠ hijack when fingerprint continuous."
+  },
+  {
+   "id": "mod:decisions",
+   "kind": "module",
+   "title": "Decision logic — Allow/Challenge/Block with evidence & expiry (§4.2.6)",
+   "doc": "04-what-system-modules.md",
+   "ref": "§4.2.6, Table 4.3",
+   "summary": "Recommendations only; app enforces."
+  },
+  {
+   "id": "mod:async-workers",
+   "kind": "module",
+   "title": "Async workers — Redis/asynq, fast+slow servers, idempotent tasks (§4.2.7)",
+   "doc": "04-what-system-modules.md",
+   "ref": "§4.2.7, Table 4.4",
+   "summary": "Persist/similarity/rules/expire/AI/email tasks."
+  },
+  {
+   "id": "mod:ai-agent",
+   "kind": "module",
+   "title": "AI investigation agent — external LLM explains, never decides (§4.2.8)",
+   "doc": "04-what-system-modules.md",
+   "ref": "§4.2.8",
+   "summary": "Low queue, max one open investigation per session."
+  },
+  {
+   "id": "mod:storage",
+   "kind": "module",
+   "title": "Storage — PostgreSQL system of record; Redis queue/cache/pubsub (§4.2.9)",
+   "doc": "04-what-system-modules.md",
+   "ref": "§4.2.9, §4.4.3",
+   "summary": "Redis decisions rebuildable from PostgreSQL."
+  },
+  {
+   "id": "mod:delivery",
+   "kind": "module",
+   "title": "Decision delivery — reply headers, decision API, WS push, dashboard (§4.2.10)",
+   "doc": "04-what-system-modules.md",
+   "ref": "§4.2.10",
+   "summary": "Four channels; WS is convenience, not enforcement."
+  },
+  {
+   "id": "mod:dashboard",
+   "kind": "module",
+   "title": "Role-based dashboard — analyst/admin, live WS, audit (§4.2.11)",
+   "doc": "04-what-system-modules.md",
+   "ref": "§4.2.11",
+   "summary": "/v1/admin/... + /v1/admin/ws."
+  },
+  {
+   "id": "stage:validate",
+   "kind": "stage",
+   "title": "DFD 2.1 Validate (missing features → indicators)",
+   "doc": "06-where-architecture-and-deployment.md",
+   "ref": "Fig 5.3",
+   "summary": "Sync stage 1 of compute."
+  },
+  {
+   "id": "stage:normalise",
+   "kind": "stage",
+   "title": "DFD 2.2 Normalise & range-check (out-of-bounds → indicators)",
+   "doc": "06-where-architecture-and-deployment.md",
+   "ref": "Fig 5.3",
+   "summary": "Sync stage 2."
+  },
+  {
+   "id": "stage:digest",
+   "kind": "stage",
+   "title": "DFD 2.3 Compute canonical digest (+ core digest)",
+   "doc": "06-where-architecture-and-deployment.md",
+   "ref": "Fig 5.3",
+   "summary": "Sync stage 3."
+  },
+  {
+   "id": "stage:entropy",
+   "kind": "stage",
+   "title": "DFD 2.4 Compute entropy (per-feature + aggregate)",
+   "doc": "06-where-architecture-and-deployment.md",
+   "ref": "Fig 5.3",
+   "summary": "Sync stage 4."
+  },
+  {
+   "id": "stage:risk",
+   "kind": "stage",
+   "title": "DFD 2.5 Compute risk score (weights config) → reply",
+   "doc": "06-where-architecture-and-deployment.md",
+   "ref": "Fig 5.3",
+   "summary": "Sync stage 5; returns digests/risk/indicators."
+  },
+  {
+   "id": "stage:persist",
+   "kind": "stage",
+   "title": "DFD 2.6 Persist fingerprint (async, packageID idempotent)",
+   "doc": "06-where-architecture-and-deployment.md",
+   "ref": "Fig 5.3",
+   "summary": "Async stage after enqueue."
+  },
+  {
+   "id": "stage:similarity",
+   "kind": "stage",
+   "title": "DFD 2.7 Score similarity vs stored fingerprints (async)",
+   "doc": "06-where-architecture-and-deployment.md",
+   "ref": "Fig 5.3",
+   "summary": "Async; output goes to fraud detection (3.0)."
+  },
+  {
+   "id": "ind:s1-missing",
+   "kind": "indicator",
+   "title": "Risk indicator s1 — missing-feature fraction",
+   "doc": "04-what-system-modules.md",
+   "ref": "Table 4.1",
+   "summary": "Risk component 1."
+  },
+  {
+   "id": "ind:s2-outofbounds",
+   "kind": "indicator",
+   "title": "Risk indicator s2 — out-of-bounds fraction",
+   "doc": "04-what-system-modules.md",
+   "ref": "Table 4.1",
+   "summary": "Risk component 2."
+  },
+  {
+   "id": "ind:s3-coverage",
+   "kind": "indicator",
+   "title": "Risk indicator s3 — signal-group coverage shortfall",
+   "doc": "04-what-system-modules.md",
+   "ref": "Table 4.1",
+   "summary": "Risk component 3; conversion TBD-2."
+  },
+  {
+   "id": "ind:s4-entropy",
+   "kind": "indicator",
+   "title": "Risk indicator s4 — entropy deficit (generic clients score high)",
+   "doc": "04-what-system-modules.md",
+   "ref": "Table 4.1",
+   "summary": "Risk component 4; estimator TBD-4."
+  },
+  {
+   "id": "rule:impossible-travel",
+   "kind": "rule",
+   "title": "Rule: impossible travel (locations + timestamps)",
+   "doc": "04-what-system-modules.md",
+   "ref": "Table 4.2",
+   "summary": "Locations unreachable in elapsed time."
+  },
+  {
+   "id": "rule:frequent-device-change",
+   "kind": "rule",
+   "title": "Rule: frequent device change (digests + window)",
+   "doc": "04-what-system-modules.md",
+   "ref": "Table 4.2",
+   "summary": "Many digests per account in a short window."
+  },
+  {
+   "id": "rule:excessive-logins",
+   "kind": "rule",
+   "title": "Rule: excessive login attempts (count + window per account/IP)",
+   "doc": "04-what-system-modules.md",
+   "ref": "Table 4.2",
+   "summary": "Threshold crossings per account or IP."
+  },
+  {
+   "id": "rule:automation-signature",
+   "kind": "rule",
+   "title": "Rule: known automation signature (matched signals/headless)",
+   "doc": "04-what-system-modules.md",
+   "ref": "Table 4.2",
+   "summary": "Listed automation/headless profiles."
+  },
+  {
+   "id": "rule:low-similarity",
+   "kind": "rule",
+   "title": "Rule: low similarity on known account (similarity score)",
+   "doc": "04-what-system-modules.md",
+   "ref": "Table 4.2",
+   "summary": "Similarity below threshold — the only consumer of similarity."
+  },
+  {
+   "id": "outcome:allow",
+   "kind": "decision",
+   "title": "Decision: Allow (risk < challenge threshold, no high-severity rule)",
+   "doc": "04-what-system-modules.md",
+   "ref": "Table 4.3",
+   "summary": "Recorded, no alert."
+  },
+  {
+   "id": "outcome:challenge",
+   "kind": "decision",
+   "title": "Decision: Challenge (mid-band / medium rule / privacy-tool-only; step-up verification)",
+   "doc": "04-what-system-modules.md",
+   "ref": "Table 4.3",
+   "summary": "Default for uncertainty; privacy-tool users max here."
+  },
+  {
+   "id": "outcome:block",
+   "kind": "decision",
+   "title": "Decision: Block (risk > high threshold or high-severity rule; alert analyst)",
+   "doc": "04-what-system-modules.md",
+   "ref": "Table 4.3",
+   "summary": "Recommend block; app enforces."
+  },
+  {
+   "id": "task:persist",
+   "kind": "task",
+   "title": "Task: persist collection (default queue, idempotency = packageID)",
+   "doc": "07-when-flow-timing-and-failures.md",
+   "ref": "Table 4.4",
+   "summary": "Async write of the collection event."
+  },
+  {
+   "id": "task:match-similarity",
+   "kind": "task",
+   "title": "Task: match similarity (default, session+digest)",
+   "doc": "07-when-flow-timing-and-failures.md",
+   "ref": "Table 4.4",
+   "summary": "Worker similarity scoring."
+  },
+  {
+   "id": "task:evaluate-rules",
+   "kind": "task",
+   "title": "Task: evaluate rules (critical, session+ruleVersion+package)",
+   "doc": "07-when-flow-timing-and-failures.md",
+   "ref": "Table 4.4",
+   "summary": "Critical-queue rule evaluation."
+  },
+  {
+   "id": "task:expire-decision",
+   "kind": "task",
+   "title": "Task: expire decision (critical, state-checked before write)",
+   "doc": "07-when-flow-timing-and-failures.md",
+   "ref": "Table 4.4",
+   "summary": "Decision expiry enforcement in-store."
+  },
+  {
+   "id": "task:ai-investigation",
+   "kind": "task",
+   "title": "Task: AI investigation (low, max one open per session)",
+   "doc": "07-when-flow-timing-and-failures.md",
+   "ref": "Table 4.4",
+   "summary": "Slow-queue LLM explanation."
+  },
+  {
+   "id": "task:notify-email",
+   "kind": "task",
+   "title": "Task: notify email (low, message-key idempotency)",
+   "doc": "07-when-flow-timing-and-failures.md",
+   "ref": "Table 4.4",
+   "summary": "Slow-queue analyst notification."
+  },
+  {
+   "id": "iface:post-fingerprints",
+   "kind": "interface",
+   "title": "POST /v1/fingerprints — submit package, receive result + last decision",
+   "doc": "05-what-interfaces-and-data.md",
+   "ref": "Tables 3.2/4.5",
+   "summary": "Client → endpoint; ≤1 MiB HTTPS."
+  },
+  {
+   "id": "iface:get-risk-session",
+   "kind": "interface",
+   "title": "GET /v1/risk/session/{id} — app server reads current decision",
+   "doc": "05-what-interfaces-and-data.md",
+   "ref": "Tables 3.2/4.5",
+   "summary": "Decision API for the protected app."
+  },
+  {
+   "id": "iface:ws-session",
+   "kind": "interface",
+   "title": "WS /v1/ws?session={id} — session.blocked push to client (payload TBD-9)",
+   "doc": "05-what-interfaces-and-data.md",
+   "ref": "Tables 3.2/4.5",
+   "summary": "Real-time convenience channel."
+  },
+  {
+   "id": "iface:admin-api",
+   "kind": "interface",
+   "title": "/v1/admin/... — dashboard sessions/decisions/rules/audit",
+   "doc": "05-what-interfaces-and-data.md",
+   "ref": "Tables 3.2/4.5",
+   "summary": "Role-based admin surface (FR8)."
+  },
+  {
+   "id": "iface:admin-ws",
+   "kind": "interface",
+   "title": "WS /v1/admin/ws — dashboard live stream",
+   "doc": "05-what-interfaces-and-data.md",
+   "ref": "Tables 3.2/4.5",
+   "summary": "Live analyst updates."
+  },
+  {
+   "id": "iface:health",
+   "kind": "interface",
+   "title": "/healthz and /readyz",
+   "doc": "05-what-interfaces-and-data.md",
+   "ref": "Tables 3.2/4.5",
+   "summary": "Already implemented in backend system routes."
+  },
+  {
+   "id": "iface:llm-service",
+   "kind": "interface",
+   "title": "External LLM service (explanations + NL queries)",
+   "doc": "05-what-interfaces-and-data.md",
+   "ref": "Tables 3.2/4.5",
+   "summary": "Bounded AI boundary; down ⇒ pipeline continues."
+  },
+  {
+   "id": "struct:collection-event",
+   "kind": "structure",
+   "title": "CollectionEvent (packageID PK, digests, normalised signals, risk, entropy, engine + client versions, times)",
+   "doc": "05-what-interfaces-and-data.md",
+   "ref": "Table 4.7",
+   "summary": "One record per submitted package."
+  },
+  {
+   "id": "struct:fingerprint-record",
+   "kind": "structure",
+   "title": "FingerprintRecord (canonical digest, normalised signals, entropies, engine version, first/last seen)",
+   "doc": "05-what-interfaces-and-data.md",
+   "ref": "Table 4.7",
+   "summary": "Stored device fingerprint."
+  },
+  {
+   "id": "struct:similarity-result",
+   "kind": "structure",
+   "title": "SimilarityResult (compared digest, score 0–1, changed attributes, matched device ID)",
+   "doc": "05-what-interfaces-and-data.md",
+   "ref": "Table 4.7",
+   "summary": "Output of the similarity engine."
+  },
+  {
+   "id": "struct:risk-assessment",
+   "kind": "structure",
+   "title": "RiskAssessment (score, per-indicator contributions, engine version)",
+   "doc": "05-what-interfaces-and-data.md",
+   "ref": "Table 4.7",
+   "summary": "Stored with its collection event."
+  },
+  {
+   "id": "struct:rule",
+   "kind": "structure",
+   "title": "Rule (ruleID, version, condition, severity, state — never edited)",
+   "doc": "05-what-interfaces-and-data.md",
+   "ref": "Table 4.7",
+   "summary": "Immutable versioned rule."
+  },
+  {
+   "id": "struct:rule-evaluation",
+   "kind": "structure",
+   "title": "RuleEvaluation (ruleID, version, fired, severity, evidence)",
+   "doc": "05-what-interfaces-and-data.md",
+   "ref": "Table 4.7",
+   "summary": "Evidence trail per evaluation."
+  },
+  {
+   "id": "struct:decision-record",
+   "kind": "structure",
+   "title": "DecisionRecord (outcome, ruleID+version, reason, evidence, packageIDs, engine version, dry-run, expiry)",
+   "doc": "05-what-interfaces-and-data.md",
+   "ref": "Table 4.7",
+   "summary": "The deliverable decision artefact."
+  },
+  {
+   "id": "struct:session-record",
+   "kind": "structure",
+   "title": "SessionRecord (baseline IP/UA/location, linked digest, anomaly flags, status)",
+   "doc": "05-what-interfaces-and-data.md",
+   "ref": "Table 4.7",
+   "summary": "Session monitor state."
+  },
+  {
+   "id": "struct:alert-record",
+   "kind": "structure",
+   "title": "AlertRecord (decision link, outcome, risk, rule hits, AI explanation, recommendation, analyst status)",
+   "doc": "05-what-interfaces-and-data.md",
+   "ref": "Table 4.7",
+   "summary": "Analyst-facing alert."
+  },
+  {
+   "id": "struct:investigation-record",
+   "kind": "structure",
+   "title": "InvestigationRecord (session, requester, status, summary, model ID, times)",
+   "doc": "05-what-interfaces-and-data.md",
+   "ref": "Table 4.7",
+   "summary": "AI investigation artefact."
+  },
+  {
+   "id": "struct:audit-log",
+   "kind": "structure",
+   "title": "AuditLog (actor, action, target, timestamp)",
+   "doc": "05-what-interfaces-and-data.md",
+   "ref": "Table 4.7",
+   "summary": "Rule changes, overrides, analyst actions."
+  },
+  {
+   "id": "db:collection-events",
+   "kind": "db_store",
+   "title": "PostgreSQL collection_events (package_id PK)",
+   "doc": "05-what-interfaces-and-data.md",
+   "ref": "Table 4.9",
+   "summary": "Idempotent ingest table."
+  },
+  {
+   "id": "db:fingerprints",
+   "kind": "db_store",
+   "title": "PostgreSQL fingerprints (digest PK)",
+   "doc": "05-what-interfaces-and-data.md",
+   "ref": "Table 4.9",
+   "summary": "Fingerprint store (DFD D2)."
+  },
+  {
+   "id": "db:sessions",
+   "kind": "db_store",
+   "title": "PostgreSQL+Redis sessions (session_id PK, baseline, digest FK)",
+   "doc": "05-what-interfaces-and-data.md",
+   "ref": "Table 4.9",
+   "summary": "Session state, mirrored in Redis."
+  },
+  {
+   "id": "db:rules",
+   "kind": "db_store",
+   "title": "PostgreSQL rules (rule_id+version PK)",
+   "doc": "05-what-interfaces-and-data.md",
+   "ref": "Table 4.9",
+   "summary": "Immutable rule versions."
+  },
+  {
+   "id": "db:decisions",
+   "kind": "db_store",
+   "title": "PostgreSQL+Redis decisions (decision_id PK, expires_at)",
+   "doc": "05-what-interfaces-and-data.md",
+   "ref": "Table 4.9",
+   "summary": "Decision store (DFD D3) + Redis expiry cache."
+  },
+  {
+   "id": "db:alerts",
+   "kind": "db_store",
+   "title": "PostgreSQL alerts (alert_id PK, session/decision FKs)",
+   "doc": "05-what-interfaces-and-data.md",
+   "ref": "Table 4.9",
+   "summary": "Alert store."
+  },
+  {
+   "id": "db:investigations",
+   "kind": "db_store",
+   "title": "PostgreSQL investigations (id PK, session FK, status)",
+   "doc": "05-what-interfaces-and-data.md",
+   "ref": "Table 4.9",
+   "summary": "AI investigation store."
+  },
+  {
+   "id": "db:audit-log",
+   "kind": "db_store",
+   "title": "PostgreSQL audit_log (id PK, actor/action/target/timestamp)",
+   "doc": "05-what-interfaces-and-data.md",
+   "ref": "Table 4.9",
+   "summary": "Append-only audit trail."
+  },
+  {
+   "id": "actor:end-user",
+   "kind": "actor",
+   "title": "Actor: End User (fingerprinted transparently, no direct interface)",
+   "doc": "06-where-architecture-and-deployment.md",
+   "ref": "Table 3.1, Fig 4.2",
+   "summary": "Browser supplies signals only."
+  },
+  {
+   "id": "actor:analyst",
+   "kind": "actor",
+   "title": "Actor: Security Analyst (alerts/risk, investigate, NL-query AI, override/expire)",
+   "doc": "06-where-architecture-and-deployment.md",
+   "ref": "Table 3.1",
+   "summary": "Primary dashboard user."
+  },
+  {
+   "id": "actor:admin",
+   "kind": "actor",
+   "title": "Actor: System Administrator (rules/thresholds config, health/queues/workers, re-run archived)",
+   "doc": "06-where-architecture-and-deployment.md",
+   "ref": "Table 3.1",
+   "summary": "Platform operator."
+  },
+  {
+   "id": "actor:developer",
+   "kind": "actor",
+   "title": "Actor: Application Developer (integrates client module, reads decision API)",
+   "doc": "06-where-architecture-and-deployment.md",
+   "ref": "Table 3.1",
+   "summary": "Integrator of the protected app."
+  },
+  {
+   "id": "actor:protected-app",
+   "kind": "actor",
+   "title": "External entity: Protected Web App (enforces decisions)",
+   "doc": "06-where-architecture-and-deployment.md",
+   "ref": "§3.2.1, Fig 5.1",
+   "summary": "Owns enforcement; BrowserShield only decides."
+  },
+  {
+   "id": "dfd:l0",
+   "kind": "dfd",
+   "title": "DFD Level 0 context (process 1.0 + 4 external entities)",
+   "doc": "06-where-architecture-and-deployment.md",
+   "ref": "Fig 5.1",
+   "summary": "System boundary view."
+  },
+  {
+   "id": "dfd:l1",
+   "kind": "dfd",
+   "title": "DFD Level 1 (processes 1.0–5.0, stores D1–D4)",
+   "doc": "06-where-architecture-and-deployment.md",
+   "ref": "Fig 5.2",
+   "summary": "Collection → processing → fraud/session → AI → dashboard."
+  },
+  {
+   "id": "dfd:l2",
+   "kind": "dfd",
+   "title": "DFD Level 2 (expands 2.0 into stages 2.1–2.7)",
+   "doc": "06-where-architecture-and-deployment.md",
+   "ref": "Fig 5.3",
+   "summary": "Compute-stage decomposition."
+  },
+  {
+   "id": "deploy:single-binary",
+   "kind": "deployment",
+   "title": "Deployment: single Go binary, http+worker in one process (default/demo)",
+   "doc": "06-where-architecture-and-deployment.md",
+   "ref": "§4.6",
+   "summary": "Linux/Docker, ≥4 GB RAM, 2-core 2 GHz per node."
+  },
+  {
+   "id": "deploy:http-replicas",
+   "kind": "deployment",
+   "title": "Deployment: http-only replicas scale collection + WS",
+   "doc": "06-where-architecture-and-deployment.md",
+   "ref": "§4.6",
+   "summary": "Shared 1×PG + 1×Redis."
+  },
+  {
+   "id": "deploy:worker-replicas",
+   "kind": "deployment",
+   "title": "Deployment: worker-only replicas scale background processing",
+   "doc": "06-where-architecture-and-deployment.md",
+   "ref": "§4.6",
+   "summary": "Fast/slow task servers scale independently."
+  },
+  {
+   "id": "flow:request",
+   "kind": "flow",
+   "title": "Request flow §4.1.4 (submit → boundary → compute → immediate reply → workers → decision/AI)",
+   "doc": "07-when-flow-timing-and-failures.md",
+   "ref": "§4.1.4",
+   "summary": "The six-step request lifecycle."
+  },
+  {
+   "id": "flow:activity",
+   "kind": "flow",
+   "title": "Activity flow Fig 5.4 (boundary fail exits; flagged branch → WS → AI → dashboard)",
+   "doc": "07-when-flow-timing-and-failures.md",
+   "ref": "Fig 5.4",
+   "summary": "End-to-end activity diagram."
+  },
+  {
+   "id": "flow:rejection",
+   "kind": "flow",
+   "title": "Boundary rejection (401/429/413/400/415 before any computation)",
+   "doc": "07-when-flow-timing-and-failures.md",
+   "ref": "Fig 5.4, §4.2.2",
+   "summary": "Fail-fast exit path."
+  },
+  {
+   "id": "fail:queue-db-down",
+   "kind": "failure",
+   "title": "Failure: queue/DB down → replies continue, tasks retry, cached decisions served",
+   "doc": "07-when-flow-timing-and-failures.md",
+   "ref": "Table 4.10",
+   "summary": "Degraded but available."
+  },
+  {
+   "id": "fail:ai-dashboard-down",
+   "kind": "failure",
+   "title": "Failure: AI/dashboard down → ingestion/scoring/rules continue, explanations later",
+   "doc": "07-when-flow-timing-and-failures.md",
+   "ref": "Table 4.10",
+   "summary": "AI is never on the critical path."
+  },
+  {
+   "id": "fail:duplicate-delivery",
+   "kind": "failure",
+   "title": "Failure: duplicate delivery → one record (package_id PK)",
+   "doc": "07-when-flow-timing-and-failures.md",
+   "ref": "Table 4.10",
+   "summary": "At-least-once made safe by idempotency."
+  },
+  {
+   "id": "fail:uncertain",
+   "kind": "failure",
+   "title": "Failure/uncertainty: uncertain → challenge not block; privacy-tool alone never blocks",
+   "doc": "07-when-flow-timing-and-failures.md",
+   "ref": "Table 4.10, §4.2.6",
+   "summary": "Fairness rule for ambiguous signals."
+  },
+  {
+   "id": "fail:failed-task",
+   "kind": "failure",
+   "title": "Failure: failed task → retry/backoff, archived, admin re-runnable",
+   "doc": "07-when-flow-timing-and-failures.md",
+   "ref": "Table 4.10",
+   "summary": "Async failure lifecycle."
+  },
+  {
+   "id": "fail:boundary",
+   "kind": "failure",
+   "title": "Failure: boundary check fails → rejected before computation",
+   "doc": "07-when-flow-timing-and-failures.md",
+   "ref": "Table 4.10",
+   "summary": "FR2.4 enforcement point."
+  },
+  {
+   "id": "fe:client-module",
+   "kind": "fe_area",
+   "title": "FE: client signal-collection module (collect → package → submit → WS)",
+   "doc": "08-development-frontend.md",
+   "ref": "§4.2.1",
+   "summary": "FE build surface 1; schemas TBD-6/9/11."
+  },
+  {
+   "id": "fe:dashboard",
+   "kind": "fe_area",
+   "title": "FE: role-based dashboard (alerts, decisions, AI panel, admin/ops, audit)",
+   "doc": "08-development-frontend.md",
+   "ref": "§4.2.11",
+   "summary": "FE build surface 2; auth model TBD-10."
+  },
+  {
+   "id": "be:health-existing",
+   "kind": "be_area",
+   "title": "BE (existing): /healthz /readyz /status /docs in internal/router/system.go",
+   "doc": "09-development-backend.md",
+   "ref": "verified on disk",
+   "summary": "Already matches Tables 3.2/4.5 health interfaces."
+  },
+  {
+   "id": "be:router-middleware",
+   "kind": "be_area",
+   "title": "BE (existing): Echo router + RateLimit/Timeout/bodyLogger + CacheControl/Idempotency middleware",
+   "doc": "09-development-backend.md",
+   "ref": "verified on disk",
+   "summary": "Boundary behaviour reusable for FR2/FR4.1."
+  },
+  {
+   "id": "be:handler-endpoint",
+   "kind": "be_area",
+   "title": "BE (target): POST /v1/fingerprints handler+router, reject 401/429/413/400/415 pre-compute",
+   "doc": "09-development-backend.md",
+   "ref": "§4.2.2",
+   "summary": "New code in existing layers; none exists yet."
+  },
+  {
+   "id": "be:compute-service",
+   "kind": "be_area",
+   "title": "BE (target): pure deterministic compute package, engine version recorded",
+   "doc": "09-development-backend.md",
+   "ref": "§4.2.3",
+   "summary": "No DB/HTTP deps; replica-safe."
+  },
+  {
+   "id": "be:repository-migrations",
+   "kind": "be_area",
+   "title": "BE (target): pgx repositories + tern migrations for Table 4.9 schema",
+   "doc": "09-development-backend.md",
+   "ref": "Table 4.9",
+   "summary": "collection_events package_id PK etc."
+  },
+  {
+   "id": "be:jobs-asynq",
+   "kind": "be_area",
+   "title": "BE (target): lib/job asynq tasks (fast critical/default + slow low servers)",
+   "doc": "09-development-backend.md",
+   "ref": "Table 4.4",
+   "summary": "Six tasks with Table 4.4 idempotency keys."
+  },
+  {
+   "id": "be:decision-delivery-ws",
+   "kind": "be_area",
+   "title": "BE (target): decision API GET /v1/risk/session/{id} + Redis pub/sub → WS push",
+   "doc": "09-development-backend.md",
+   "ref": "§4.2.10",
+   "summary": "Delivery channels 2–3; headers channel 1."
+  },
+  {
+   "id": "be:ai-job",
+   "kind": "be_area",
+   "title": "BE (target): low-queue AI investigation job, external LLM, no path to decisions",
+   "doc": "09-development-backend.md",
+   "ref": "§4.2.8",
+   "summary": "Structural bounded-AI guarantee."
+  },
+  {
+   "id": "be:admin-audit",
+   "kind": "be_area",
+   "title": "BE (target): /v1/admin/... handlers + audit_log writes",
+   "doc": "09-development-backend.md",
+   "ref": "§4.2.11, FR8",
+   "summary": "Dashboard APIs + FR8.3 audit trail."
+  },
+  {
+   "id": "tbd:1-risk-weights",
+   "kind": "tbd",
+   "title": "TBD-1: risk weights w₁…w₄ (calibrated during evaluation)",
+   "doc": "10-open-decisions-tbd.md",
+   "ref": "§4.2.3",
+   "summary": "Configurable; values open."
+  },
+  {
+   "id": "tbd:2-coverage-conversion",
+   "kind": "tbd",
+   "title": "TBD-2: coverage-shortfall conversion for s3",
+   "doc": "10-open-decisions-tbd.md",
+   "ref": "§4.2.3",
+   "summary": "Fixed during implementation."
+  },
+  {
+   "id": "tbd:3-weight-normalisation",
+   "kind": "tbd",
+   "title": "TBD-3: weight normalisation procedure",
+   "doc": "10-open-decisions-tbd.md",
+   "ref": "§4.2.3",
+   "summary": "Fixed during implementation."
+  },
+  {
+   "id": "tbd:4-entropy-estimator",
+   "kind": "tbd",
+   "title": "TBD-4: entropy estimator (per-feature + aggregate)",
+   "doc": "10-open-decisions-tbd.md",
+   "ref": "§4.2.3",
+   "summary": "Fixed during implementation."
+  },
+  {
+   "id": "tbd:5-similarity-function",
+   "kind": "tbd",
+   "title": "TBD-5: precise similarity function (candidates [8] entropy-weighted, [9] ThresholdFP)",
+   "doc": "10-open-decisions-tbd.md",
+   "ref": "§4.2.4",
+   "summary": "Not fixed in Phase I."
+  },
+  {
+   "id": "tbd:6-field-names",
+   "kind": "tbd",
+   "title": "TBD-6: request/response field names",
+   "doc": "10-open-decisions-tbd.md",
+   "ref": "§4.3",
+   "summary": "Deliberately undefined in Phase I."
+  },
+  {
+   "id": "tbd:7-auth-scheme",
+   "kind": "tbd",
+   "title": "TBD-7: authentication scheme (API-key/token example only)",
+   "doc": "10-open-decisions-tbd.md",
+   "ref": "§4.3",
+   "summary": "Not chosen."
+  },
+  {
+   "id": "tbd:8-header-names",
+   "kind": "tbd",
+   "title": "TBD-8: decision header names",
+   "doc": "10-open-decisions-tbd.md",
+   "ref": "§4.3",
+   "summary": "Channel defined, names open."
+  },
+  {
+   "id": "tbd:9-ws-payload",
+   "kind": "tbd",
+   "title": "TBD-9: session.blocked payload format",
+   "doc": "10-open-decisions-tbd.md",
+   "ref": "§4.3",
+   "summary": "Event defined, wire format open."
+  },
+  {
+   "id": "tbd:10-dashboard-auth",
+   "kind": "tbd",
+   "title": "TBD-10: dashboard auth/role model",
+   "doc": "10-open-decisions-tbd.md",
+   "ref": "§4.3",
+   "summary": "Roles defined, auth open."
+  },
+  {
+   "id": "tbd:11-json-schema",
+   "kind": "tbd",
+   "title": "TBD-11: stable JSON schema (signal package + decision)",
+   "doc": "10-open-decisions-tbd.md",
+   "ref": "§4.3",
+   "summary": "Schema open; ≤1 MiB fixed."
+  },
+  {
+   "id": "tbd:12-numeric-targets",
+   "kind": "tbd",
+   "title": "TBD-12: numeric latency/throughput targets (not fixed in Phase I)",
+   "doc": "10-open-decisions-tbd.md",
+   "ref": "§3.6",
+   "summary": "Measured next phase."
+  },
+  {
+   "id": "spec:fingerprint-collection",
+   "kind": "spec_seed",
+   "title": "Spec seed: backend fingerprint-collection (FR1–FR3 slice)",
+   "doc": "09-development-backend.md",
+   "ref": "browser-agent-specs",
+   "summary": "Seeded capability in the specs store."
+  },
+  {
+   "id": "spec:client-signal-collection",
+   "kind": "spec_seed",
+   "title": "Spec seed: frontend client-signal-collection (FR1 slice)",
+   "doc": "08-development-frontend.md",
+   "ref": "browser-agent-specs",
+   "summary": "Seeded capability in the specs store."
+  }
+ ],
+ "edges": [
+  {
+   "from": "lit:8",
+   "to": "lim:linking-wo-scoring",
+   "kind": "motivates"
+  },
+  {
+   "from": "lit:9",
+   "to": "lim:linking-wo-scoring",
+   "kind": "motivates"
+  },
+  {
+   "from": "lit:1",
+   "to": "lim:labels-history",
+   "kind": "motivates"
+  },
+  {
+   "from": "lit:1",
+   "to": "lim:accuracy-wo-explainability",
+   "kind": "motivates"
+  },
+  {
+   "from": "lit:2",
+   "to": "lim:labels-history",
+   "kind": "motivates"
+  },
+  {
+   "from": "lit:10",
+   "to": "lim:labels-history",
+   "kind": "motivates"
+  },
+  {
+   "from": "lit:11",
+   "to": "lim:small-evals",
+   "kind": "motivates"
+  },
+  {
+   "from": "lit:12",
+   "to": "lim:labels-history",
+   "kind": "motivates"
+  },
+  {
+   "from": "lit:5",
+   "to": "lim:session-device-split",
+   "kind": "motivates"
+  },
+  {
+   "from": "lit:6",
+   "to": "lim:small-evals",
+   "kind": "motivates"
+  },
+  {
+   "from": "gap:i-deterministic-compute",
+   "to": "lim:fp-apart-scoring",
+   "kind": "addresses"
+  },
+  {
+   "from": "gap:ii-drift-similarity",
+   "to": "lim:linking-wo-scoring",
+   "kind": "addresses"
+  },
+  {
+   "from": "gap:iii-explainable-rules",
+   "to": "lim:accuracy-wo-explainability",
+   "kind": "addresses"
+  },
+  {
+   "from": "gap:iv-session-device",
+   "to": "lim:session-device-split",
+   "kind": "addresses"
+  },
+  {
+   "from": "gap:vi-scalable-async",
+   "to": "lim:no-distributed",
+   "kind": "addresses"
+  },
+  {
+   "from": "resp:explainability",
+   "to": "gap:iii-explainable-rules",
+   "kind": "addresses"
+  },
+  {
+   "from": "resp:explainability",
+   "to": "gap:v-ai-investigation",
+   "kind": "addresses"
+  },
+  {
+   "from": "resp:one-pipeline",
+   "to": "gap:i-deterministic-compute",
+   "kind": "addresses"
+  },
+  {
+   "from": "resp:drift-similarity",
+   "to": "gap:ii-drift-similarity",
+   "kind": "addresses"
+  },
+  {
+   "from": "resp:session-monitor",
+   "to": "gap:iv-session-device",
+   "kind": "addresses"
+  },
+  {
+   "from": "resp:distributed-async",
+   "to": "gap:vi-scalable-async",
+   "kind": "addresses"
+  },
+  {
+   "from": "resp:no-history-labels",
+   "to": "lim:labels-history",
+   "kind": "addresses"
+  },
+  {
+   "from": "threat:account-takeover",
+   "to": "obj:detect-realtime",
+   "kind": "motivates"
+  },
+  {
+   "from": "threat:credential-stuffing",
+   "to": "obj:recognise-device",
+   "kind": "motivates"
+  },
+  {
+   "from": "threat:bots",
+   "to": "obj:detect-realtime",
+   "kind": "motivates"
+  },
+  {
+   "from": "threat:spoofed-fraud",
+   "to": "constraint:decide-not-enforce",
+   "kind": "motivates"
+  },
+  {
+   "from": "obj:recognise-device",
+   "to": "gap:ii-drift-similarity",
+   "kind": "addresses"
+  },
+  {
+   "from": "obj:explainable",
+   "to": "gap:iii-explainable-rules",
+   "kind": "addresses"
+  },
+  {
+   "from": "obj:fast-reply",
+   "to": "gap:vi-scalable-async",
+   "kind": "addresses"
+  },
+  {
+   "from": "obj:ai-assist",
+   "to": "gap:v-ai-investigation",
+   "kind": "addresses"
+  },
+  {
+   "from": "mod:client-js",
+   "to": "req:FR1",
+   "kind": "implements"
+  },
+  {
+   "from": "mod:collection-endpoint",
+   "to": "req:FR2",
+   "kind": "implements"
+  },
+  {
+   "from": "mod:compute-engine",
+   "to": "req:FR3",
+   "kind": "implements"
+  },
+  {
+   "from": "mod:similarity",
+   "to": "req:FR4",
+   "kind": "implements"
+  },
+  {
+   "from": "mod:async-workers",
+   "to": "req:FR4",
+   "kind": "implements"
+  },
+  {
+   "from": "mod:rules",
+   "to": "req:FR5",
+   "kind": "implements"
+  },
+  {
+   "from": "mod:session-monitor",
+   "to": "req:FR5",
+   "kind": "implements"
+  },
+  {
+   "from": "mod:decisions",
+   "to": "req:FR6",
+   "kind": "implements"
+  },
+  {
+   "from": "mod:delivery",
+   "to": "req:FR6",
+   "kind": "implements"
+  },
+  {
+   "from": "mod:ai-agent",
+   "to": "req:FR7",
+   "kind": "implements"
+  },
+  {
+   "from": "mod:dashboard",
+   "to": "req:FR8",
+   "kind": "implements"
+  },
+  {
+   "from": "mod:compute-engine",
+   "to": "req:NFR4",
+   "kind": "implements"
+  },
+  {
+   "from": "mod:collection-endpoint",
+   "to": "req:NFR1",
+   "kind": "implements"
+  },
+  {
+   "from": "mod:async-workers",
+   "to": "req:NFR3",
+   "kind": "implements"
+  },
+  {
+   "from": "mod:decisions",
+   "to": "req:NFR5",
+   "kind": "implements"
+  },
+  {
+   "from": "mod:client-js",
+   "to": "req:NFR7",
+   "kind": "implements"
+  },
+  {
+   "from": "deploy:single-binary",
+   "to": "constraint:go-single-binary",
+   "kind": "implements"
+  },
+  {
+   "from": "mod:rules",
+   "to": "constraint:immutable-rules",
+   "kind": "implements"
+  },
+  {
+   "from": "mod:ai-agent",
+   "to": "constraint:immutable-rules",
+   "kind": "implements"
+  },
+  {
+   "from": "mod:decisions",
+   "to": "constraint:decide-not-enforce",
+   "kind": "implements"
+  },
+  {
+   "from": "actor:protected-app",
+   "to": "assumption:protected-app",
+   "kind": "depends_on"
+  },
+  {
+   "from": "mod:compute-engine",
+   "to": "stage:validate",
+   "kind": "contains"
+  },
+  {
+   "from": "mod:compute-engine",
+   "to": "stage:normalise",
+   "kind": "contains"
+  },
+  {
+   "from": "mod:compute-engine",
+   "to": "stage:digest",
+   "kind": "contains"
+  },
+  {
+   "from": "mod:compute-engine",
+   "to": "stage:entropy",
+   "kind": "contains"
+  },
+  {
+   "from": "mod:compute-engine",
+   "to": "stage:risk",
+   "kind": "contains"
+  },
+  {
+   "from": "mod:compute-engine",
+   "to": "ind:s1-missing",
+   "kind": "contains"
+  },
+  {
+   "from": "mod:compute-engine",
+   "to": "ind:s2-outofbounds",
+   "kind": "contains"
+  },
+  {
+   "from": "mod:compute-engine",
+   "to": "ind:s3-coverage",
+   "kind": "contains"
+  },
+  {
+   "from": "mod:compute-engine",
+   "to": "ind:s4-entropy",
+   "kind": "contains"
+  },
+  {
+   "from": "mod:rules",
+   "to": "rule:impossible-travel",
+   "kind": "contains"
+  },
+  {
+   "from": "mod:rules",
+   "to": "rule:frequent-device-change",
+   "kind": "contains"
+  },
+  {
+   "from": "mod:rules",
+   "to": "rule:excessive-logins",
+   "kind": "contains"
+  },
+  {
+   "from": "mod:rules",
+   "to": "rule:automation-signature",
+   "kind": "contains"
+  },
+  {
+   "from": "mod:rules",
+   "to": "rule:low-similarity",
+   "kind": "contains"
+  },
+  {
+   "from": "mod:decisions",
+   "to": "outcome:allow",
+   "kind": "contains"
+  },
+  {
+   "from": "mod:decisions",
+   "to": "outcome:challenge",
+   "kind": "contains"
+  },
+  {
+   "from": "mod:decisions",
+   "to": "outcome:block",
+   "kind": "contains"
+  },
+  {
+   "from": "mod:async-workers",
+   "to": "task:persist",
+   "kind": "contains"
+  },
+  {
+   "from": "mod:async-workers",
+   "to": "task:match-similarity",
+   "kind": "contains"
+  },
+  {
+   "from": "mod:async-workers",
+   "to": "task:evaluate-rules",
+   "kind": "contains"
+  },
+  {
+   "from": "mod:async-workers",
+   "to": "task:expire-decision",
+   "kind": "contains"
+  },
+  {
+   "from": "mod:async-workers",
+   "to": "task:ai-investigation",
+   "kind": "contains"
+  },
+  {
+   "from": "mod:async-workers",
+   "to": "task:notify-email",
+   "kind": "contains"
+  },
+  {
+   "from": "stage:validate",
+   "to": "stage:normalise",
+   "kind": "feeds_into"
+  },
+  {
+   "from": "stage:normalise",
+   "to": "stage:digest",
+   "kind": "feeds_into"
+  },
+  {
+   "from": "stage:digest",
+   "to": "stage:entropy",
+   "kind": "feeds_into"
+  },
+  {
+   "from": "stage:entropy",
+   "to": "stage:risk",
+   "kind": "feeds_into"
+  },
+  {
+   "from": "stage:risk",
+   "to": "stage:persist",
+   "kind": "feeds_into"
+  },
+  {
+   "from": "stage:persist",
+   "to": "stage:similarity",
+   "kind": "feeds_into"
+  },
+  {
+   "from": "stage:similarity",
+   "to": "rule:low-similarity",
+   "kind": "feeds_into"
+  },
+  {
+   "from": "ind:s1-missing",
+   "to": "stage:risk",
+   "kind": "feeds_into"
+  },
+  {
+   "from": "ind:s2-outofbounds",
+   "to": "stage:risk",
+   "kind": "feeds_into"
+  },
+  {
+   "from": "ind:s3-coverage",
+   "to": "stage:risk",
+   "kind": "feeds_into"
+  },
+  {
+   "from": "ind:s4-entropy",
+   "to": "stage:risk",
+   "kind": "feeds_into"
+  },
+  {
+   "from": "rule:impossible-travel",
+   "to": "mod:decisions",
+   "kind": "feeds_into"
+  },
+  {
+   "from": "rule:frequent-device-change",
+   "to": "mod:decisions",
+   "kind": "feeds_into"
+  },
+  {
+   "from": "rule:excessive-logins",
+   "to": "mod:decisions",
+   "kind": "feeds_into"
+  },
+  {
+   "from": "rule:automation-signature",
+   "to": "mod:decisions",
+   "kind": "feeds_into"
+  },
+  {
+   "from": "rule:low-similarity",
+   "to": "mod:decisions",
+   "kind": "feeds_into"
+  },
+  {
+   "from": "mod:similarity",
+   "to": "mod:session-monitor",
+   "kind": "feeds_into"
+  },
+  {
+   "from": "iface:post-fingerprints",
+   "to": "task:persist",
+   "kind": "feeds_into"
+  },
+  {
+   "from": "outcome:allow",
+   "to": "iface:get-risk-session",
+   "kind": "delivered_via"
+  },
+  {
+   "from": "outcome:challenge",
+   "to": "iface:get-risk-session",
+   "kind": "delivered_via"
+  },
+  {
+   "from": "outcome:block",
+   "to": "iface:ws-session",
+   "kind": "delivered_via"
+  },
+  {
+   "from": "outcome:block",
+   "to": "iface:get-risk-session",
+   "kind": "delivered_via"
+  },
+  {
+   "from": "mod:decisions",
+   "to": "iface:admin-api",
+   "kind": "delivered_via"
+  },
+  {
+   "from": "struct:collection-event",
+   "to": "db:collection-events",
+   "kind": "stored_in"
+  },
+  {
+   "from": "struct:fingerprint-record",
+   "to": "db:fingerprints",
+   "kind": "stored_in"
+  },
+  {
+   "from": "struct:session-record",
+   "to": "db:sessions",
+   "kind": "stored_in"
+  },
+  {
+   "from": "struct:rule",
+   "to": "db:rules",
+   "kind": "stored_in"
+  },
+  {
+   "from": "struct:decision-record",
+   "to": "db:decisions",
+   "kind": "stored_in"
+  },
+  {
+   "from": "struct:alert-record",
+   "to": "db:alerts",
+   "kind": "stored_in"
+  },
+  {
+   "from": "struct:investigation-record",
+   "to": "db:investigations",
+   "kind": "stored_in"
+  },
+  {
+   "from": "struct:audit-log",
+   "to": "db:audit-log",
+   "kind": "stored_in"
+  },
+  {
+   "from": "struct:risk-assessment",
+   "to": "db:collection-events",
+   "kind": "stored_in"
+  },
+  {
+   "from": "dfd:l2",
+   "to": "stage:validate",
+   "kind": "contains"
+  },
+  {
+   "from": "dfd:l2",
+   "to": "stage:similarity",
+   "kind": "contains"
+  },
+  {
+   "from": "dfd:l1",
+   "to": "dfd:l2",
+   "kind": "contains"
+  },
+  {
+   "from": "flow:activity",
+   "to": "flow:rejection",
+   "kind": "contains"
+  },
+  {
+   "from": "flow:rejection",
+   "to": "iface:post-fingerprints",
+   "kind": "delivered_via"
+  },
+  {
+   "from": "deploy:single-binary",
+   "to": "mod:collection-endpoint",
+   "kind": "contains"
+  },
+  {
+   "from": "deploy:single-binary",
+   "to": "mod:async-workers",
+   "kind": "contains"
+  },
+  {
+   "from": "deploy:http-replicas",
+   "to": "mod:collection-endpoint",
+   "kind": "contains"
+  },
+  {
+   "from": "deploy:worker-replicas",
+   "to": "mod:async-workers",
+   "kind": "contains"
+  },
+  {
+   "from": "actor:analyst",
+   "to": "mod:dashboard",
+   "kind": "depends_on"
+  },
+  {
+   "from": "actor:admin",
+   "to": "mod:dashboard",
+   "kind": "depends_on"
+  },
+  {
+   "from": "actor:developer",
+   "to": "iface:get-risk-session",
+   "kind": "depends_on"
+  },
+  {
+   "from": "actor:end-user",
+   "to": "fe:client-module",
+   "kind": "depends_on"
+  },
+  {
+   "from": "fail:queue-db-down",
+   "to": "mod:async-workers",
+   "kind": "depends_on"
+  },
+  {
+   "from": "fail:ai-dashboard-down",
+   "to": "mod:ai-agent",
+   "kind": "depends_on"
+  },
+  {
+   "from": "fail:duplicate-delivery",
+   "to": "db:collection-events",
+   "kind": "depends_on"
+  },
+  {
+   "from": "fail:failed-task",
+   "to": "mod:async-workers",
+   "kind": "depends_on"
+  },
+  {
+   "from": "fail:boundary",
+   "to": "flow:rejection",
+   "kind": "depends_on"
+  },
+  {
+   "from": "fail:uncertain",
+   "to": "outcome:challenge",
+   "kind": "maps_to"
+  },
+  {
+   "from": "mod:client-js",
+   "to": "fe:client-module",
+   "kind": "maps_to"
+  },
+  {
+   "from": "mod:dashboard",
+   "to": "fe:dashboard",
+   "kind": "maps_to"
+  },
+  {
+   "from": "mod:ai-agent",
+   "to": "fe:dashboard",
+   "kind": "maps_to"
+  },
+  {
+   "from": "mod:collection-endpoint",
+   "to": "be:handler-endpoint",
+   "kind": "maps_to"
+  },
+  {
+   "from": "mod:compute-engine",
+   "to": "be:compute-service",
+   "kind": "maps_to"
+  },
+  {
+   "from": "mod:storage",
+   "to": "be:repository-migrations",
+   "kind": "maps_to"
+  },
+  {
+   "from": "mod:async-workers",
+   "to": "be:jobs-asynq",
+   "kind": "maps_to"
+  },
+  {
+   "from": "mod:delivery",
+   "to": "be:decision-delivery-ws",
+   "kind": "maps_to"
+  },
+  {
+   "from": "mod:ai-agent",
+   "to": "be:ai-job",
+   "kind": "maps_to"
+  },
+  {
+   "from": "mod:dashboard",
+   "to": "be:admin-audit",
+   "kind": "maps_to"
+  },
+  {
+   "from": "iface:health",
+   "to": "be:health-existing",
+   "kind": "maps_to"
+  },
+  {
+   "from": "req:FR2",
+   "to": "be:router-middleware",
+   "kind": "maps_to"
+  },
+  {
+   "from": "tbd:1-risk-weights",
+   "to": "mod:compute-engine",
+   "kind": "tbd_fixed_during"
+  },
+  {
+   "from": "tbd:2-coverage-conversion",
+   "to": "mod:compute-engine",
+   "kind": "tbd_fixed_during"
+  },
+  {
+   "from": "tbd:3-weight-normalisation",
+   "to": "mod:compute-engine",
+   "kind": "tbd_fixed_during"
+  },
+  {
+   "from": "tbd:4-entropy-estimator",
+   "to": "mod:compute-engine",
+   "kind": "tbd_fixed_during"
+  },
+  {
+   "from": "tbd:5-similarity-function",
+   "to": "mod:similarity",
+   "kind": "tbd_fixed_during"
+  },
+  {
+   "from": "tbd:6-field-names",
+   "to": "mod:collection-endpoint",
+   "kind": "tbd_fixed_during"
+  },
+  {
+   "from": "tbd:7-auth-scheme",
+   "to": "mod:collection-endpoint",
+   "kind": "tbd_fixed_during"
+  },
+  {
+   "from": "tbd:8-header-names",
+   "to": "mod:delivery",
+   "kind": "tbd_fixed_during"
+  },
+  {
+   "from": "tbd:9-ws-payload",
+   "to": "mod:delivery",
+   "kind": "tbd_fixed_during"
+  },
+  {
+   "from": "tbd:10-dashboard-auth",
+   "to": "mod:dashboard",
+   "kind": "tbd_fixed_during"
+  },
+  {
+   "from": "tbd:11-json-schema",
+   "to": "mod:client-js",
+   "kind": "tbd_fixed_during"
+  },
+  {
+   "from": "tbd:12-numeric-targets",
+   "to": "mod:collection-endpoint",
+   "kind": "tbd_fixed_during"
+  },
+  {
+   "from": "spec:fingerprint-collection",
+   "to": "mod:collection-endpoint",
+   "kind": "implements"
+  },
+  {
+   "from": "spec:client-signal-collection",
+   "to": "fe:client-module",
+   "kind": "implements"
+  },
+  {
+   "from": "task:persist",
+   "to": "stage:persist",
+   "kind": "implements"
+  },
+  {
+   "from": "task:match-similarity",
+   "to": "stage:similarity",
+   "kind": "implements"
+  },
+  {
+   "from": "task:evaluate-rules",
+   "to": "mod:rules",
+   "kind": "implements"
+  },
+  {
+   "from": "task:ai-investigation",
+   "to": "mod:ai-agent",
+   "kind": "implements"
+  },
+  {
+   "from": "assumption:stores-llm",
+   "to": "fail:queue-db-down",
+   "kind": "depends_on"
+  },
+  {
+   "from": "assumption:engine-version",
+   "to": "req:NFR4",
+   "kind": "depends_on"
+  }
+ ]
+}

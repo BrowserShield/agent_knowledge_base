@@ -31,3 +31,9 @@
 3. Only then implement — the specs store is the source of truth; this KB doc follows it.
 
 Related: [03-what-requirements.md](03-what-requirements.md) (constraints/assumptions), [07-when-flow-timing-and-failures.md](07-when-flow-timing-and-failures.md) (Phase I timing: implementation + evaluation are next phase).
+
+## Post-Phase I decisions (not TBD closures)
+
+OpenSpec change `add-ai-investigation-agent` made new implementation decisions for the investigation agent: ADK Go and A2A topology, Azure AI Foundry model wiring, the `investigations` table shape, low queue handling and the admin query API. They are recorded in [11-implementation-decisions.md](11-implementation-decisions.md) and are not Phase I report findings.
+
+TBD-10 remains open: the new admin investigation routes reuse the existing authenticated middleware, and the exact admin role rule is not decided by this change. TBD-6, TBD-7, TBD-11 and TBD-12 also remain open.

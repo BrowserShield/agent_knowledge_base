@@ -22,8 +22,9 @@ removed by design; findings cite report sections, tables, and figures.
 | `knowledge_base/index.md` | Findings index — start here |
 | `knowledge_base/metadata.json` | Source identity + totals (generated) |
 | `knowledge_base/docs/01..10` | Findings docs: why (01–02), what (03–05), where (06), when (07), FE map (08), BE map (09), open TBDs (10) |
+| `knowledge_base/docs/11-implementation-decisions.md` | Post-Phase I decisions recorded through OpenSpec changes (not report findings) |
 | `knowledge_graph/nodes.json` | Structured graph source (authored) |
-| `knowledge_graph/graph.json` / `graph.md` | Generated concept graph (171 nodes, 157 edges) |
+| `knowledge_graph/graph.json` / `graph.md` | Generated concept graph (177 nodes, 163 edges) |
 | `knowledge_graph/README.md` | Graph schema |
 | `skill/browser-kg/` | OpenCode skill that queries this KB (installs it if missing) |
 | `scripts/build_graph.py` | Validates `nodes.json`, regenerates graph + metadata |

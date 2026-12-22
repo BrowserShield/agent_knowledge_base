@@ -25,8 +25,11 @@ leaves open are registered as TBDs (`docs/10-open-decisions-tbd.md`) — never i
 | Development — frontend | [08-development-frontend.md](docs/08-development-frontend.md) | §4.2.1, §4.2.11, §3.3.1 |
 | Development — backend | [09-development-backend.md](docs/09-development-backend.md) | §4.2.2–4.2.10 + repo layout |
 | Open decisions (TBD register) | [10-open-decisions-tbd.md](docs/10-open-decisions-tbd.md) | §3.6, §4.2.3, §4.2.4, §4.3 |
+| Implementation decisions (after Phase I) | [11-implementation-decisions.md](docs/11-implementation-decisions.md) | OpenSpec `add-ai-investigation-agent` (not a report finding) |
+
+Docs 01–10 summarize report findings and cite report sections, tables and figures. Doc 11 records post-report choices owned by OpenSpec changes; it does not change findings or close a TBD by itself.
 
 Graph: `knowledge_graph/graph.json` (nodes/edges over requirements, modules,
-interfaces, literature, TBDs, FE/BE areas) — regenerate with
+interfaces, literature, TBDs, FE/BE areas, and post-report decisions) — regenerate with
 `python3 scripts/build_graph.py`. Query via the `browser-kg` skill
 (installs this KB to `~/.browser-kg/kg` if missing).

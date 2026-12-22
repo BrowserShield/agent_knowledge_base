@@ -11,7 +11,7 @@ Generated from `nodes.json` by `../scripts/build_graph.py` — do not edit
 | `kind` | Category (below) |
 | `title` | Human-readable name |
 | `doc` | Findings doc under `knowledge_base/docs/` that explains the node |
-| `ref` | Report locator (section / table / figure) |
+| `ref` | Report locator (section / table / figure); post-report decision nodes in `11-implementation-decisions.md` use `OpenSpec <change>` |
 | `summary` | One–two sentence finding |
 
 ## Kinds

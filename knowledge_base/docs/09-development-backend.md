@@ -41,4 +41,8 @@
 
 ## How backend work proceeds (repo rules)
 
-Specs-first in the linked specs store (`browser-agent-specs`, seeds: backend `fingerprint-collection`), then code. Gates from `AGENTS.md`: `task test` and `openspec validate --all` must pass. Locked skills under `.agents/skills` are symlinks into `vendor/browser-agent-skills` — never edit in place; change the skills repo and bump the pin.
+Specs-first in the linked specs store (`browser-agent-specs`, seeds: backend `fingerprint-collection`), then code. Gates from `AGENTS.md`: `task test` and `openspec validate --all` must pass. Locked skills under `.agents/skills` are symlinks into `submodules/browser-agent-skills` — never edit in place; change the skills repo and bump the pin.
+
+## Implementation note after Phase I
+
+OpenSpec change `add-ai-investigation-agent` bootstrapped `browser-agent-backend/internal/agents` (super and investigation ADK Go agents with A2A JSON RPC and SSE, plus read-only evidence tool ports and optional LLM config). Database, repository, queue worker, admin handlers and router wiring remain tasks in that change. The decisions are recorded in [11-implementation-decisions.md](11-implementation-decisions.md); the report target row above still describes the target map.

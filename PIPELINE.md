@@ -18,9 +18,12 @@ browser-kg skill (OpenCode): install-if-missing, then query docs + graph
 
 ## Rules
 
-- **Findings only.** No verbatim code mirror. Every claim in `docs/`
+- **Findings only.** No verbatim code mirror. Every claim in `docs/01..10`
   traces to a report section/table/figure; every graph node carries a
   `ref` (report locator) and a `doc` (findings file).
+  `docs/11-implementation-decisions.md` is the separate register for
+  post-report choices; its nodes use `ref: OpenSpec <change>` and cite
+  the report requirement or invariant they serve.
 - **Generated files are not edited.** `graph.json`, `graph.md`, and
   `knowledge_base/metadata.json` come from `scripts/build_graph.py`.
   Fix `nodes.json` (structure) or `docs/*.md` (prose), then rebuild.

@@ -1,6 +1,6 @@
 # Knowledge graph — BrowserShield findings
 
-Source: *BrowserShield: A Distributed Browser Fingerprinting and Fraud Detection Framework* (CSD415 Project Phase I (design report), October 2026). Report file `Project Report Final.pdf` in BrowserShield/documentation. 171 nodes, 157 edges. Rebuild: `python3 scripts/build_graph.py`.
+Source: *BrowserShield: A Distributed Browser Fingerprinting and Fraud Detection Framework* (CSD415 Project Phase I (design report), October 2026). Report file `Project Report Final.pdf` in BrowserShield/documentation. 177 nodes, 163 edges. Rebuild: `python3 scripts/build_graph.py`.
 
 ## actor (5)
 
@@ -20,11 +20,12 @@ Source: *BrowserShield: A Distributed Browser Fingerprinting and Fraud Detection
 | `assumption:protected-app` | Assumption: protected app integrates client module, reads decision API, enforces (§3.2.6) | §3.2.6 | 03-what-requirements.md |
 | `assumption:stores-llm` | Assumption: PostgreSQL/Redis/(LLM for explanations) reachable; temporary unavailability tolerated (§3.2.6, §4.5) | §3.2.6 | 03-what-requirements.md |
 
-## be_area (9)
+## be_area (10)
 
 | id | title | report ref | doc |
 |---|---|---|---|
 | `be:admin-audit` | BE (target): /v1/admin/... handlers + audit_log writes | §4.2.11, FR8 | 09-development-backend.md |
+| `be:agents-package` | BE (starter): internal/agents super + investigation agents over A2A | OpenSpec add-ai-investigation-agent | 11-implementation-decisions.md |
 | `be:ai-job` | BE (target): low-queue AI investigation job, external LLM, no path to decisions | §4.2.8 | 09-development-backend.md |
 | `be:compute-service` | BE (target): pure deterministic compute package, engine version recorded | §4.2.3 | 09-development-backend.md |
 | `be:decision-delivery-ws` | BE (target): decision API GET /v1/risk/session/{id} + Redis pub/sub → WS push | §4.2.10 | 09-development-backend.md |
@@ -55,10 +56,15 @@ Source: *BrowserShield: A Distributed Browser Fingerprinting and Fraud Detection
 | `db:rules` | PostgreSQL rules (rule_id+version PK) | Table 4.9 | 05-what-interfaces-and-data.md |
 | `db:sessions` | PostgreSQL+Redis sessions (session_id PK, baseline, digest FK) | Table 4.9 | 05-what-interfaces-and-data.md |
 
-## decision (3)
+## decision (8)
 
 | id | title | report ref | doc |
 |---|---|---|---|
+| `decision:adk-go-a2a-stack` | New decision: ADK Go v2.11.0 + A2A Go v2.9.0 for the investigation agents | OpenSpec add-ai-investigation-agent | 11-implementation-decisions.md |
+| `decision:azure-foundry-openaimodel` | New decision: Azure AI Foundry chat deployment via ADK openaimodel | OpenSpec add-ai-investigation-agent | 11-implementation-decisions.md |
+| `decision:investigation-queue-api` | New decision: low queue task ID + pending sweep and admin JSON RPC query route | OpenSpec add-ai-investigation-agent | 11-implementation-decisions.md |
+| `decision:investigations-snapshot-schema` | New decision: investigations table with JSONB evidence snapshot and one open per session | OpenSpec add-ai-investigation-agent | 11-implementation-decisions.md |
+| `decision:super-investigation-a2a` | New decision: super agent A2A server delegates to investigation specialist over A2A | OpenSpec add-ai-investigation-agent | 11-implementation-decisions.md |
 | `outcome:allow` | Decision: Allow (risk < challenge threshold, no high-severity rule) | Table 4.3 | 04-what-system-modules.md |
 | `outcome:block` | Decision: Block (risk > high threshold or high-severity rule; alert analyst) | Table 4.3 | 04-what-system-modules.md |
 | `outcome:challenge` | Decision: Challenge (mid-band / medium rule / privacy-tool-only; step-up verification) | Table 4.3 | 04-what-system-modules.md |
@@ -469,3 +475,9 @@ Source: *BrowserShield: A Distributed Browser Fingerprinting and Fraud Detection
 | `task:ai-investigation` | implements | `mod:ai-agent` |
 | `assumption:stores-llm` | depends_on | `fail:queue-db-down` |
 | `assumption:engine-version` | depends_on | `req:NFR4` |
+| `mod:ai-agent` | maps_to | `be:agents-package` |
+| `mod:ai-agent` | maps_to | `decision:adk-go-a2a-stack` |
+| `mod:ai-agent` | maps_to | `decision:super-investigation-a2a` |
+| `mod:ai-agent` | maps_to | `decision:azure-foundry-openaimodel` |
+| `mod:ai-agent` | maps_to | `decision:investigations-snapshot-schema` |
+| `mod:ai-agent` | maps_to | `decision:investigation-queue-api` |

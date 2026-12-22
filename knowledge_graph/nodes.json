@@ -170,7 +170,13 @@
     {"id": "tbd:11-json-schema", "kind": "tbd", "title": "TBD-11: stable JSON schema (signal package + decision)", "doc": "10-open-decisions-tbd.md", "ref": "§4.3", "summary": "Schema open; ≤1 MiB fixed."},
     {"id": "tbd:12-numeric-targets", "kind": "tbd", "title": "TBD-12: numeric latency/throughput targets (not fixed in Phase I)", "doc": "10-open-decisions-tbd.md", "ref": "§3.6", "summary": "Measured next phase."},
     {"id": "spec:fingerprint-collection", "kind": "spec_seed", "title": "Spec seed: backend fingerprint-collection (FR1–FR3 slice)", "doc": "09-development-backend.md", "ref": "browser-agent-specs", "summary": "Seeded capability in the specs store."},
-    {"id": "spec:client-signal-collection", "kind": "spec_seed", "title": "Spec seed: frontend client-signal-collection (FR1 slice)", "doc": "08-development-frontend.md", "ref": "browser-agent-specs", "summary": "Seeded capability in the specs store."}
+    {"id": "spec:client-signal-collection", "kind": "spec_seed", "title": "Spec seed: frontend client-signal-collection (FR1 slice)", "doc": "08-development-frontend.md", "ref": "browser-agent-specs", "summary": "Seeded capability in the specs store."},
+    {"id": "be:agents-package", "kind": "be_area", "title": "BE (starter): internal/agents super + investigation agents over A2A", "doc": "11-implementation-decisions.md", "ref": "OpenSpec add-ai-investigation-agent", "summary": "ADK Go starter package with A2A cards, JSON RPC/SSE, bearer auth and read-only evidence tools; DB/queue/admin remain tasks."},
+    {"id": "decision:adk-go-a2a-stack", "kind": "decision", "title": "New decision: ADK Go v2.11.0 + A2A Go v2.9.0 for the investigation agents", "doc": "11-implementation-decisions.md", "ref": "OpenSpec add-ai-investigation-agent", "summary": "Pinned ADK Go and A2A Go v2.9.0 (A2A v1.0, Go 1.26.12); new choice, not a Phase I report finding."},
+    {"id": "decision:super-investigation-a2a", "kind": "decision", "title": "New decision: super agent A2A server delegates to investigation specialist over A2A", "doc": "11-implementation-decisions.md", "ref": "OpenSpec add-ai-investigation-agent", "summary": "Public super card + bearer RPC, internal investigation endpoint, SendMessage/SendStreamingMessage SSE, in-memory tasks."},
+    {"id": "decision:azure-foundry-openaimodel", "kind": "decision", "title": "New decision: Azure AI Foundry chat deployment via ADK openaimodel", "doc": "11-implementation-decisions.md", "ref": "OpenSpec add-ai-investigation-agent", "summary": "OpenAI-compatible Chat Completions with BOILERPLATE_LLM__* env vars; experimental package covered by gated contract test."},
+    {"id": "decision:investigations-snapshot-schema", "kind": "decision", "title": "New decision: investigations table with JSONB evidence snapshot and one open per session", "doc": "11-implementation-decisions.md", "ref": "OpenSpec add-ai-investigation-agent", "summary": "Concrete fields, eight snapshot sections, no transcript, immutable terminal rows; session FK waits for sessions table."},
+    {"id": "decision:investigation-queue-api", "kind": "decision", "title": "New decision: low queue task ID + pending sweep and admin JSON RPC query route", "doc": "11-implementation-decisions.md", "ref": "OpenSpec add-ai-investigation-agent", "summary": "Task ID is investigation ID, invalid output retries then fails, admin routes require auth and query streams A2A JSON RPC frames."}
   ],
   "edges": [
     {"from": "lit:8", "to": "lim:linking-wo-scoring", "kind": "motivates"},
@@ -329,6 +335,12 @@
     {"from": "task:evaluate-rules", "to": "mod:rules", "kind": "implements"},
     {"from": "task:ai-investigation", "to": "mod:ai-agent", "kind": "implements"},
     {"from": "assumption:stores-llm", "to": "fail:queue-db-down", "kind": "depends_on"},
-    {"from": "assumption:engine-version", "to": "req:NFR4", "kind": "depends_on"}
+    {"from": "assumption:engine-version", "to": "req:NFR4", "kind": "depends_on"},
+    {"from": "mod:ai-agent", "to": "be:agents-package", "kind": "maps_to"},
+    {"from": "mod:ai-agent", "to": "decision:adk-go-a2a-stack", "kind": "maps_to"},
+    {"from": "mod:ai-agent", "to": "decision:super-investigation-a2a", "kind": "maps_to"},
+    {"from": "mod:ai-agent", "to": "decision:azure-foundry-openaimodel", "kind": "maps_to"},
+    {"from": "mod:ai-agent", "to": "decision:investigations-snapshot-schema", "kind": "maps_to"},
+    {"from": "mod:ai-agent", "to": "decision:investigation-queue-api", "kind": "maps_to"}
   ]
 }

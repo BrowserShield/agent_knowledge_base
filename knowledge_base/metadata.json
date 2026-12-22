@@ -16,17 +16,17 @@
   "generated_from": "knowledge_graph/nodes.json"
  },
  "totals": {
-  "docs": 10,
-  "nodes": 171,
-  "edges": 157
+  "docs": 11,
+  "nodes": 177,
+  "edges": 163
  },
  "kinds": {
   "actor": 5,
   "assumption": 3,
-  "be_area": 9,
+  "be_area": 10,
   "constraint": 3,
   "db_store": 8,
-  "decision": 3,
+  "decision": 8,
   "deployment": 3,
   "dfd": 3,
   "failure": 6,
@@ -56,7 +56,7 @@
   "depends_on": 12,
   "feeds_into": 18,
   "implements": 26,
-  "maps_to": 13,
+  "maps_to": 19,
   "motivates": 14,
   "stored_in": 9,
   "tbd_fixed_during": 12

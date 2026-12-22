@@ -41,7 +41,7 @@
 
 ## How backend work proceeds (repo rules)
 
-Specs-first in the tracked OpenSpec store (`browser-agent-backend/openspec/`, seeds: backend `fingerprint-collection`), then code. Gates from `AGENTS.md`: `task test` and `openspec validate --all` must pass. Locked skills under `.agents/skills` are symlinks into the sibling `browser-agent-skills` repo — never edit in place; change the skills repo directly.
+Specs-first in the tracked OpenSpec store (`browser-agent-backend/openspec/`, seeds: backend `fingerprint-collection`), then code. Gates from `AGENTS.md`: `task test` and `openspec validate --all` must pass. Locked skills live as tracked copies under `.agents/skills` — do not edit them in place; change the upstream `browser-agent-skills` repo and copy the skill folder in.
 
 ## Implementation note after Phase I
 
